@@ -1,9 +1,11 @@
+**Note: The command API is still under heavy development and may break on version update**
+
 ### Command interface
 A command will need to implement the `os.Command` interface:
 ```go
 type Command interface {
 	GetHelp() string
-	Exec(args []string, sys System) int
+	Exec(args []string, sys Sys) int
 	Where() string
 }
 ```
@@ -12,7 +14,7 @@ The `GetHelp()` and `Where()` are for returning the values corresponding to UNIX
 
 Let's focus on the `Exec()` function.
 ### Exec()
-When being triggered, the "shell" will pass in 2 arguments: `args` is equivalent to the `args` variable used in ordinary _golang_ program, is an array of string that contains the command arguments passed in. _sys_ is the "all-in-one" interface that allow the program to access the honeypot virtual system variables, filesystem and etc.
+When being triggered, the "shell" will pass in 2 arguments: `args` is equivalent to the `args` variable used in ordinary _golang_ program, is an array of string that contains the command arguments passed in. `sys` is the "all-in-one" interface that allow the program to access the honeypot virtual system variables, filesystem and etc.
 #### sys.In()
 `io.Reader` for the virtual STDIN
 #### sys.Out()
@@ -58,7 +60,7 @@ func (p pwd) GetHelp() string {
 	return ""
 }
 
-func (p pwd) Exec(args []string, sys os.System) int {
+func (p pwd) Exec(args []string, sys os.Sys) int {
 	fmt.Fprintln(sys.Out(), sys.Getcwd())
 	return 0
 }
