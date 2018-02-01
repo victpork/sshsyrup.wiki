@@ -20,7 +20,7 @@ When being triggered, the "shell" will pass in 2 arguments: `args` is equivalent
 #### sys.Out()
 `io.Writer` for the virtual STDOUT
 #### sys.Fsys()
-Filesystem object based on [afero](https://github.com/spf13/afero) library. See (godoc)[https://godoc.org/github.com/spf13/afero#Fs] for complete reference.
+Filesystem object based on [afero](https://github.com/spf13/afero) library. See [godoc](https://godoc.org/github.com/spf13/afero#Fs) for complete reference.
 #### sys.Width(), sys.Height()
 Allocated PTY(Pseudo TTY) width and height.
 #### sys.Getcwd()
