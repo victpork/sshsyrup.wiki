@@ -17,7 +17,6 @@ WantedBy=multi-user.target
 ### upstart
 ```
 description "sshsyrup"
-author "mk"
 
 stop on runlevel [06]
 # Running with account sshsyrup
